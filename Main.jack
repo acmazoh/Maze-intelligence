@@ -1,0 +1,44 @@
+class Main {
+    function void main() {
+        var Player player;
+        var Map gameMap;
+        var Enemy enemy;
+        var int key;
+        var boolean moved;
+        var boolean enemyMoved;
+
+        let gameMap = Map.new();
+        let player = Player.new(1, 1, gameMap.getCellSize()); // Empieza en celda libre (1,1)
+        let enemy = Enemy.new(14, 30, gameMap.getCellSize()); // Enemigo inicial
+
+        // Dibuja el laberinto una sola vez al inicio
+        do gameMap.draw();
+
+        // Dibuja al jugador y al enemigo en posición inicial
+        do player.draw();
+        do enemy.draw();
+
+        while (true) {
+            let key = Keyboard.keyPressed();
+            let moved = player.move(key, gameMap);
+
+            if (moved) {
+                do player.erase(); // Borra de posición anterior
+                do player.draw();  // Dibuja en nueva posición
+            }
+
+            let enemyMoved = enemy.update(player.getRow(), player.getCol(), gameMap);
+            if (enemyMoved) {
+                do enemy.erase();
+                do enemy.draw();
+            }
+
+            do Sys.wait(100);
+        }
+
+        do player.dispose();
+        do enemy.dispose();
+        do gameMap.dispose();
+        return;
+    }
+}

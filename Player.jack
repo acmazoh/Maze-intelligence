@@ -1,0 +1,69 @@
+class Player {
+    field int row, col;
+    field int prevRow, prevCol;
+    field int cellSize;
+
+    constructor Player new(int startRow, int startCol, int size) {
+        let row = startRow;
+        let col = startCol;
+        let prevRow = startRow;
+        let prevCol = startCol;
+        let cellSize = size;
+        return this;
+    }
+
+    method int getRow() { return row; }
+    method int getCol() { return col; }
+
+    method boolean move(int key, Map gameMap) {
+        var int newRow, newCol;
+        let newRow = row;
+        let newCol = col;
+
+        if (key = 131) { let newRow = row - 1; }
+        if (key = 133) { let newRow = row + 1; }
+        if (key = 130) { let newCol = col - 1; }
+        if (key = 132) { let newCol = col + 1; }
+
+        if ((newRow = row) & (newCol = col)) { return false; }
+
+        if (gameMap.canMove(newRow, newCol)) {
+            let prevRow = row;
+            let prevCol = col;
+            let row = newRow;
+            let col = newCol;
+            return true;
+        }
+        return false;
+    }
+
+    
+    method void erase() {
+        var int x1, y1, x2, y2;
+        let x1 = prevCol * cellSize;
+        let y1 = prevRow * cellSize;
+        let x2 = x1 + cellSize - 1;
+        let y2 = y1 + cellSize - 1;
+        do Screen.setColor(false); // Blanco = camino libre
+        do Screen.drawRectangle(x1, y1, x2, y2);
+        return;
+    }
+
+    
+    method void draw() {
+        var int x1, y1, x2, y2, margin;
+        let margin = 4;
+        let x1 = (col * cellSize) + margin;
+        let y1 = (row * cellSize) + margin;
+        let x2 = x1 + cellSize - (margin * 2) - 1;
+        let y2 = y1 + cellSize - (margin * 2) - 1;
+        do Screen.setColor(true); // Negro = jugador
+        do Screen.drawRectangle(x1, y1, x2, y2);
+        return;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}
