@@ -1,0 +1,208 @@
+class Enemy {
+    field int row, col;
+    field int prevRow, prevCol;
+    field int cellSize;
+    field int state; // 0 quiet, 1 patrol, 2 chase, 3 attack
+    field int patrolDir;
+
+    constructor Enemy new(int startRow, int startCol, int size) {
+        let row = startRow;
+        let col = startCol;
+        let prevRow = startRow;
+        let prevCol = startCol;
+        let cellSize = size;
+        let state = 1;
+        let patrolDir = 0;
+        return this;
+    }
+
+    method int getRow() {
+        return row;
+    }
+
+    method int getCol() {
+        return col;
+    }
+
+    method int getX() {
+        return col;
+    }
+
+    method int getY() {
+        return row;
+    }
+
+    method void draw() {
+        var int x1, y1, x2, y2;
+        let x1 = col * cellSize;
+        let y1 = row * cellSize;
+        let x2 = x1 + cellSize - 1;
+        let y2 = y1 + cellSize - 1;
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x1, y1, x2, y2);
+        return;
+    }
+
+    method void erase() {
+        var int x1, y1, x2, y2;
+        let x1 = prevCol * cellSize;
+        let y1 = prevRow * cellSize;
+        let x2 = x1 + cellSize - 1;
+        let y2 = y1 + cellSize - 1;
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x1, y1, x2, y2);
+        return;
+    }
+
+    method boolean move(int newRow, int newCol, Map gameMap) {
+        if (gameMap.canMove(newRow, newCol)) {
+            let prevRow = row;
+            let prevCol = col;
+            let row = newRow;
+            let col = newCol;
+            return true;
+        }
+        return false;
+    }
+
+    method boolean update(int playerRow, int playerCol, Map gameMap) {
+        var int distance;
+        let distance = this.manhattanDistance(playerRow, playerCol, row, col);
+
+        if ((playerRow = row) & (playerCol = col)) {
+            let state = 3;
+        }
+        else if (distance < 7) {
+            let state = 2;
+        }
+        else {
+            let state = 1;
+        }
+
+        if (state = 3) {
+            return false;
+        }
+        if (state = 2) {
+            return this.chase(playerRow, playerCol, gameMap);
+        }
+        return this.patrol(gameMap);
+    }
+
+    method int manhattanDistance(int r1, int c1, int r2, int c2) {
+        var int dr;
+        var int dc;
+        let dr = r1 - r2;
+        if (dr < 0) {
+            let dr = 0 - dr;
+        }
+        let dc = c1 - c2;
+        if (dc < 0) {
+            let dc = 0 - dc;
+        }
+        return dr + dc;
+    }
+
+    method boolean chase(int playerRow, int playerCol, Map gameMap) {
+        var int newRow;
+        var int newCol;
+        let newRow = row;
+        let newCol = col;
+
+        if (playerRow < row) {
+            let newRow = row - 1;
+        }
+        else if (playerRow > row) {
+            let newRow = row + 1;
+        }
+        else if (playerCol < col) {
+            let newCol = col - 1;
+        }
+        else if (playerCol > col) {
+            let newCol = col + 1;
+        }
+
+        if (this.move(newRow, newCol, gameMap)) {
+            return true;
+        }
+
+        if (playerCol < col) {
+            let newCol = col - 1;
+        }
+        else if (playerCol > col) {
+            let newCol = col + 1;
+        }
+        else if (playerRow < row) {
+            let newRow = row - 1;
+        }
+        else if (playerRow > row) {
+            let newRow = row + 1;
+        }
+
+        if (this.move(newRow, newCol, gameMap)) {
+            return true;
+        }
+        return false;
+    }
+
+    method boolean patrol(Map gameMap) {
+        var int newRow;
+        var int newCol;
+        let newRow = row;
+        let newCol = col;
+
+        if (patrolDir = 0) {
+            let newRow = row - 1;
+        }
+        else if (patrolDir = 1) {
+            let newCol = col + 1;
+        }
+        else if (patrolDir = 2) {
+            let newRow = row + 1;
+        }
+        else if (patrolDir = 3) {
+            let newCol = col - 1;
+        }
+
+        if (this.move(newRow, newCol, gameMap)) {
+            return true;
+        }
+
+        if (patrolDir = 0) {
+            let patrolDir = 1;
+        }
+        else if (patrolDir = 1) {
+            let patrolDir = 2;
+        }
+        else if (patrolDir = 2) {
+            let patrolDir = 3;
+        }
+        else if (patrolDir = 3) {
+            let patrolDir = 0;
+        }
+
+        let newRow = row;
+        let newCol = col;
+        if (patrolDir = 0) {
+            let newRow = row - 1;
+        }
+        else if (patrolDir = 1) {
+            let newCol = col + 1;
+        }
+        else if (patrolDir = 2) {
+            let newRow = row + 1;
+        }
+        else if (patrolDir = 3) {
+            let newCol = col - 1;
+        }
+
+        if (this.move(newRow, newCol, gameMap)) {
+            return true;
+        }
+        return false;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}
