@@ -1,0 +1,251 @@
+function Player.new 0
+    push constant 8
+    call Memory.alloc 1
+    pop pointer 0
+    push argument 0
+    pop this 0
+    push argument 1
+    pop this 1
+    push argument 0
+    pop this 2
+    push argument 1
+    pop this 3
+    push constant 0
+    pop this 4
+    push constant 0
+    pop this 5
+    push constant 0
+    pop this 6
+    push constant 0
+    pop this 7
+    push pointer 0
+    return
+function Player.getRow 0
+    push argument 0
+    pop pointer 0
+    push this 0
+    return
+function Player.getCol 0
+    push argument 0
+    pop pointer 0
+    push this 1
+    return
+function Player.move 2
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push constant 131
+    eq
+    push argument 1
+    push constant 87
+    eq
+    or
+    push argument 1
+    push constant 119
+    eq
+    or
+    not
+    if-goto Player_1
+    push constant 1
+    neg
+    pop this 6
+    push constant 0
+    pop this 7
+    goto Player_0
+label Player_1
+label Player_0
+    push argument 1
+    push constant 133
+    eq
+    push argument 1
+    push constant 83
+    eq
+    or
+    push argument 1
+    push constant 115
+    eq
+    or
+    not
+    if-goto Player_3
+    push constant 1
+    pop this 6
+    push constant 0
+    pop this 7
+    goto Player_2
+label Player_3
+label Player_2
+    push argument 1
+    push constant 130
+    eq
+    push argument 1
+    push constant 65
+    eq
+    or
+    push argument 1
+    push constant 97
+    eq
+    or
+    not
+    if-goto Player_5
+    push constant 0
+    pop this 6
+    push constant 1
+    neg
+    pop this 7
+    goto Player_4
+label Player_5
+label Player_4
+    push argument 1
+    push constant 132
+    eq
+    push argument 1
+    push constant 68
+    eq
+    or
+    push argument 1
+    push constant 100
+    eq
+    or
+    not
+    if-goto Player_7
+    push constant 0
+    pop this 6
+    push constant 1
+    pop this 7
+    goto Player_6
+label Player_7
+label Player_6
+    push this 0
+    push this 6
+    add
+    pop local 0
+    push this 1
+    push this 7
+    add
+    pop local 1
+    push argument 2
+    push local 0
+    push local 1
+    call Map.canMove 3
+    not
+    if-goto Player_9
+    push this 6
+    pop this 4
+    push this 7
+    pop this 5
+    goto Player_8
+label Player_9
+label Player_8
+    push this 4
+    push constant 0
+    eq
+    push this 5
+    push constant 0
+    eq
+    and
+    not
+    if-goto Player_11
+    push constant 0
+    return
+    goto Player_10
+label Player_11
+label Player_10
+    push this 0
+    push this 4
+    add
+    pop local 0
+    push this 1
+    push this 5
+    add
+    pop local 1
+    push argument 2
+    push local 0
+    push local 1
+    call Map.canMove 3
+    not
+    if-goto Player_13
+    push this 0
+    pop this 2
+    push this 1
+    pop this 3
+    push local 0
+    pop this 0
+    push local 1
+    pop this 1
+    push constant 1
+    neg
+    return
+    goto Player_12
+label Player_13
+label Player_12
+    push constant 0
+    pop this 4
+    push constant 0
+    pop this 5
+    push constant 0
+    return
+function Player.erase 2
+    push argument 0
+    pop pointer 0
+    push this 3
+    push constant 16
+    call Math.multiply 2
+    pop local 0
+    push this 2
+    push constant 16
+    call Math.multiply 2
+    pop local 1
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push local 0
+    push local 1
+    push local 0
+    push constant 15
+    add
+    push local 1
+    push constant 15
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    push constant 0
+    return
+function Player.draw 2
+    push argument 0
+    pop pointer 0
+    push this 1
+    push constant 16
+    call Math.multiply 2
+    push constant 3
+    add
+    pop local 0
+    push this 0
+    push constant 16
+    call Math.multiply 2
+    push constant 3
+    add
+    pop local 1
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push local 0
+    push local 1
+    push local 0
+    push constant 9
+    add
+    push local 1
+    push constant 9
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    push constant 0
+    return
+function Player.dispose 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return

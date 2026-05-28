@@ -1,0 +1,405 @@
+function EnemyMovement.stepToward 0
+    push argument 1
+    push argument 0
+    lt
+    not
+    if-goto EnemyMovement_1
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_0
+label EnemyMovement_1
+label EnemyMovement_0
+    push argument 1
+    push argument 0
+    gt
+    not
+    if-goto EnemyMovement_3
+    push constant 1
+    return
+    goto EnemyMovement_2
+label EnemyMovement_3
+label EnemyMovement_2
+    push constant 0
+    return
+function EnemyMovement.reachedPlayer 0
+    push argument 0
+    push argument 2
+    eq
+    push argument 1
+    push argument 3
+    eq
+    and
+    not
+    if-goto EnemyMovement_5
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_4
+label EnemyMovement_5
+label EnemyMovement_4
+    push constant 0
+    return
+function EnemyMovement.moveChase 4
+    push argument 0
+    call Enemy.getRow 1
+    pop local 0
+    push argument 0
+    call Enemy.getCol 1
+    pop local 1
+    push local 0
+    push argument 1
+    call EnemyMovement.stepToward 2
+    pop local 2
+    push local 1
+    push argument 2
+    call EnemyMovement.stepToward 2
+    pop local 3
+    push local 2
+    push constant 0
+    eq
+    not
+    not
+    if-goto EnemyMovement_7
+    push argument 0
+    push local 0
+    push local 2
+    add
+    push local 1
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_9
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_8
+label EnemyMovement_9
+label EnemyMovement_8
+    goto EnemyMovement_6
+label EnemyMovement_7
+label EnemyMovement_6
+    push local 3
+    push constant 0
+    eq
+    not
+    not
+    if-goto EnemyMovement_11
+    push argument 0
+    push local 0
+    push local 1
+    push local 3
+    add
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_13
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_12
+label EnemyMovement_13
+label EnemyMovement_12
+    goto EnemyMovement_10
+label EnemyMovement_11
+label EnemyMovement_10
+    push local 2
+    push constant 0
+    eq
+    not
+    not
+    if-goto EnemyMovement_15
+    push argument 0
+    push local 0
+    push local 1
+    push constant 1
+    sub
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_17
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_16
+label EnemyMovement_17
+label EnemyMovement_16
+    push argument 0
+    push local 0
+    push local 1
+    push constant 1
+    add
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_19
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_18
+label EnemyMovement_19
+label EnemyMovement_18
+    goto EnemyMovement_14
+label EnemyMovement_15
+label EnemyMovement_14
+    push local 3
+    push constant 0
+    eq
+    not
+    not
+    if-goto EnemyMovement_21
+    push argument 0
+    push local 0
+    push constant 1
+    sub
+    push local 1
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_23
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_22
+label EnemyMovement_23
+label EnemyMovement_22
+    push argument 0
+    push local 0
+    push constant 1
+    add
+    push local 1
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_25
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_24
+label EnemyMovement_25
+label EnemyMovement_24
+    goto EnemyMovement_20
+label EnemyMovement_21
+label EnemyMovement_20
+    push argument 0
+    push local 0
+    push constant 1
+    sub
+    push local 1
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_27
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_26
+label EnemyMovement_27
+label EnemyMovement_26
+    push argument 0
+    push local 0
+    push constant 1
+    add
+    push local 1
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_29
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_28
+label EnemyMovement_29
+label EnemyMovement_28
+    push argument 0
+    push local 0
+    push local 1
+    push constant 1
+    sub
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_31
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_30
+label EnemyMovement_31
+label EnemyMovement_30
+    push argument 0
+    push local 0
+    push local 1
+    push constant 1
+    add
+    push argument 3
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_33
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_32
+label EnemyMovement_33
+label EnemyMovement_32
+    push constant 0
+    return
+function EnemyMovement.movePatrol 5
+    push argument 0
+    call Enemy.getRow 1
+    pop local 0
+    push argument 0
+    call Enemy.getCol 1
+    pop local 1
+    push argument 0
+    call Enemy.getPatrolDir 1
+    pop local 2
+    push local 0
+    pop local 3
+    push local 1
+    pop local 4
+    push local 2
+    push constant 0
+    eq
+    not
+    if-goto EnemyMovement_35
+    push local 0
+    push constant 1
+    sub
+    pop local 3
+    goto EnemyMovement_34
+label EnemyMovement_35
+label EnemyMovement_34
+    push local 2
+    push constant 1
+    eq
+    not
+    if-goto EnemyMovement_37
+    push local 1
+    push constant 1
+    add
+    pop local 4
+    goto EnemyMovement_36
+label EnemyMovement_37
+label EnemyMovement_36
+    push local 2
+    push constant 2
+    eq
+    not
+    if-goto EnemyMovement_39
+    push local 0
+    push constant 1
+    add
+    pop local 3
+    goto EnemyMovement_38
+label EnemyMovement_39
+label EnemyMovement_38
+    push local 2
+    push constant 3
+    eq
+    not
+    if-goto EnemyMovement_41
+    push local 1
+    push constant 1
+    sub
+    pop local 4
+    goto EnemyMovement_40
+label EnemyMovement_41
+label EnemyMovement_40
+    push argument 0
+    push local 3
+    push local 4
+    push argument 1
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_43
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_42
+label EnemyMovement_43
+label EnemyMovement_42
+    push local 2
+    push constant 1
+    add
+    pop local 2
+    push local 2
+    push constant 3
+    gt
+    not
+    if-goto EnemyMovement_45
+    push constant 0
+    pop local 2
+    goto EnemyMovement_44
+label EnemyMovement_45
+label EnemyMovement_44
+    push argument 0
+    push local 2
+    call Enemy.setPatrolDir 2
+    pop temp 0
+    push local 0
+    pop local 3
+    push local 1
+    pop local 4
+    push local 2
+    push constant 0
+    eq
+    not
+    if-goto EnemyMovement_47
+    push local 0
+    push constant 1
+    sub
+    pop local 3
+    goto EnemyMovement_46
+label EnemyMovement_47
+label EnemyMovement_46
+    push local 2
+    push constant 1
+    eq
+    not
+    if-goto EnemyMovement_49
+    push local 1
+    push constant 1
+    add
+    pop local 4
+    goto EnemyMovement_48
+label EnemyMovement_49
+label EnemyMovement_48
+    push local 2
+    push constant 2
+    eq
+    not
+    if-goto EnemyMovement_51
+    push local 0
+    push constant 1
+    add
+    pop local 3
+    goto EnemyMovement_50
+label EnemyMovement_51
+label EnemyMovement_50
+    push local 2
+    push constant 3
+    eq
+    not
+    if-goto EnemyMovement_53
+    push local 1
+    push constant 1
+    sub
+    pop local 4
+    goto EnemyMovement_52
+label EnemyMovement_53
+label EnemyMovement_52
+    push argument 0
+    push local 3
+    push local 4
+    push argument 1
+    call Enemy.moveTo 4
+    not
+    if-goto EnemyMovement_55
+    push constant 1
+    neg
+    return
+    goto EnemyMovement_54
+label EnemyMovement_55
+label EnemyMovement_54
+    push constant 0
+    return

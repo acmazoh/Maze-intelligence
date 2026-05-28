@@ -1,0 +1,716 @@
+function Map.new 0
+    push constant 3
+    call Memory.alloc 1
+    pop pointer 0
+    push constant 32
+    pop this 1
+    push constant 16
+    pop this 2
+    push this 1
+    push this 2
+    call Math.multiply 2
+    call Array.new 1
+    pop this 0
+    push pointer 0
+    call Map.init 1
+    pop temp 0
+    push pointer 0
+    return
+function Map.getCellSize 0
+    push argument 0
+    pop pointer 0
+    push constant 16
+    return
+function Map.canMove 1
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push constant 0
+    lt
+    not
+    if-goto Map_1
+    push constant 0
+    return
+    goto Map_0
+label Map_1
+label Map_0
+    push argument 2
+    push constant 0
+    lt
+    not
+    if-goto Map_3
+    push constant 0
+    return
+    goto Map_2
+label Map_3
+label Map_2
+    push argument 1
+    push this 2
+    push constant 1
+    sub
+    gt
+    not
+    if-goto Map_5
+    push constant 0
+    return
+    goto Map_4
+label Map_5
+label Map_4
+    push argument 2
+    push this 1
+    push constant 1
+    sub
+    gt
+    not
+    if-goto Map_7
+    push constant 0
+    return
+    goto Map_6
+label Map_7
+label Map_6
+    push argument 1
+    push this 1
+    call Math.multiply 2
+    push argument 2
+    add
+    pop local 0
+    push local 0
+    push this 0
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    not
+    if-goto Map_9
+    push constant 0
+    return
+    goto Map_8
+label Map_9
+label Map_8
+    push constant 1
+    neg
+    return
+function Map.openCell 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push this 1
+    call Math.multiply 2
+    push argument 2
+    add
+    push this 0
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 0
+    return
+function Map.openHorizontal 1
+    push argument 0
+    pop pointer 0
+    push argument 2
+    pop local 0
+label Map_10
+    push local 0
+    push argument 3
+    gt
+    not
+    not
+    if-goto Map_11
+    push pointer 0
+    push argument 1
+    push local 0
+    call Map.openCell 3
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Map_10
+label Map_11
+    push constant 0
+    return
+function Map.init 3
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Map_12
+    push local 0
+    push this 2
+    lt
+    not
+    if-goto Map_13
+    push constant 0
+    pop local 1
+label Map_14
+    push local 1
+    push this 1
+    lt
+    not
+    if-goto Map_15
+    push local 0
+    push this 1
+    call Math.multiply 2
+    push local 1
+    add
+    pop local 2
+    push local 2
+    push this 0
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    goto Map_14
+label Map_15
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Map_12
+label Map_13
+    push pointer 0
+    push constant 1
+    push constant 1
+    push constant 6
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 1
+    push constant 8
+    push constant 18
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 1
+    push constant 20
+    push constant 30
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 1
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 5
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 7
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 9
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 17
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 19
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 21
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 2
+    push constant 29
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 1
+    push constant 3
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 5
+    push constant 7
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 9
+    push constant 13
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 15
+    push constant 17
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 19
+    push constant 21
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 23
+    push constant 27
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 3
+    push constant 29
+    push constant 30
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 3
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 9
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 13
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 15
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 21
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 25
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 4
+    push constant 27
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 5
+    push constant 1
+    push constant 3
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 5
+    push constant 5
+    push constant 9
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 5
+    push constant 11
+    push constant 13
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 5
+    push constant 15
+    push constant 19
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 5
+    push constant 21
+    push constant 25
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 5
+    push constant 27
+    push constant 29
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 6
+    push constant 1
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 6
+    push constant 5
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 6
+    push constant 11
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 6
+    push constant 19
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 6
+    push constant 25
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 6
+    push constant 29
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 7
+    push constant 1
+    push constant 5
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 7
+    push constant 7
+    push constant 11
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 7
+    push constant 13
+    push constant 17
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 7
+    push constant 19
+    push constant 23
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 7
+    push constant 25
+    push constant 29
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 1
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 7
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 11
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 13
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 17
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 19
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 23
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 8
+    push constant 29
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 1
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 3
+    push constant 7
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 9
+    push constant 11
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 13
+    push constant 15
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 17
+    push constant 19
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 21
+    push constant 25
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 9
+    push constant 27
+    push constant 29
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 1
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 3
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 9
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 15
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 21
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 25
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 10
+    push constant 29
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 11
+    push constant 1
+    push constant 3
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 11
+    push constant 5
+    push constant 9
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 11
+    push constant 11
+    push constant 15
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 11
+    push constant 17
+    push constant 21
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 11
+    push constant 23
+    push constant 25
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 11
+    push constant 27
+    push constant 29
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 3
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 5
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 9
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 11
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 21
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 23
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 27
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 12
+    push constant 29
+    call Map.openCell 3
+    pop temp 0
+    push pointer 0
+    push constant 13
+    push constant 1
+    push constant 5
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 13
+    push constant 7
+    push constant 9
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 13
+    push constant 11
+    push constant 21
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 13
+    push constant 23
+    push constant 27
+    call Map.openHorizontal 4
+    pop temp 0
+    push pointer 0
+    push constant 13
+    push constant 29
+    push constant 30
+    call Map.openHorizontal 4
+    pop temp 0
+    push constant 0
+    return
+function Map.draw 3
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Map_16
+    push local 0
+    push this 2
+    lt
+    not
+    if-goto Map_17
+    push constant 0
+    pop local 1
+label Map_18
+    push local 1
+    push this 1
+    lt
+    not
+    if-goto Map_19
+    push local 0
+    push this 1
+    call Math.multiply 2
+    push local 1
+    add
+    pop local 2
+    push local 2
+    push this 0
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    not
+    if-goto Map_21
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push local 1
+    push constant 16
+    call Math.multiply 2
+    push local 0
+    push constant 16
+    call Math.multiply 2
+    push local 1
+    push constant 16
+    call Math.multiply 2
+    push constant 15
+    add
+    push local 0
+    push constant 16
+    call Math.multiply 2
+    push constant 15
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    goto Map_20
+label Map_21
+label Map_20
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    goto Map_18
+label Map_19
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Map_16
+label Map_17
+    push constant 0
+    return
+function Map.dispose 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return

@@ -1,0 +1,49 @@
+function EnemyAI.absDiff 1
+    push argument 0
+    push argument 1
+    sub
+    pop local 0
+    push local 0
+    push constant 0
+    lt
+    not
+    if-goto EnemyAI_1
+    push constant 0
+    push local 0
+    sub
+    pop local 0
+    goto EnemyAI_0
+label EnemyAI_1
+label EnemyAI_0
+    push local 0
+    return
+function EnemyAI.manhattanDistance 0
+    push argument 0
+    push argument 2
+    call EnemyAI.absDiff 2
+    push argument 1
+    push argument 3
+    call EnemyAI.absDiff 2
+    add
+    return
+function EnemyAI.canSeePlayer 0
+    push constant 1
+    neg
+    return
+function EnemyAI.decideState 0
+    push argument 0
+    push argument 2
+    eq
+    push argument 1
+    push argument 3
+    eq
+    and
+    not
+    if-goto EnemyAI_3
+    push constant 3
+    return
+    goto EnemyAI_2
+label EnemyAI_3
+label EnemyAI_2
+    push constant 2
+    return

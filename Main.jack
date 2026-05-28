@@ -1,43 +1,138 @@
 class Main {
+    function void drawGoal(int row, int col) {
+        var int x, y;
+        let x = (col * 16) + 6;
+        let y = (row * 16) + 6;
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + 3, y + 3);
+        return;
+    }
+
+    function void showEndScreen(String message) {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(0, 0, 511, 255);
+        do Screen.setColor(false);
+        do Output.moveCursor(11, 27);
+        do Output.printString(message);
+        do Sys.halt();
+        return;
+    }
+
+    function int nextSeed(int seed) {
+        let seed = (seed * 31) + 17;
+        if (seed < 0) { let seed = 0 - seed; }
+        while (seed > 1000) {
+            let seed = seed - 1000;
+        }
+        return seed;
+    }
+
     function void main() {
-        var Player player;
-        var Map gameMap;
-        var Enemy enemy;
-        var int key;
+        var Map     gameMap;
+        var Player  player;
+        var int     key;
         var boolean moved;
+        var Enemy   enemy;
         var boolean enemyMoved;
+        var int     enemyState;
+        var int     r, c, seed;
+        var int     er, ec;
+        var int     minSpawnDistance;
+        var int     maxSpawnDistance;
+        var int     minEnemyGoalDistance;
+        var int     goalRow, goalCol;
 
         let gameMap = Map.new();
-        let player = Player.new(1, 1, gameMap.getCellSize()); // Empieza en celda libre (1,1)
-        let enemy = Enemy.new(14, 30, gameMap.getCellSize()); // Enemigo inicial
 
-        // Dibuja el laberinto una sola vez al inicio
+        let seed = 73;
+        let key = 0;
+        do Output.moveCursor(11, 22);
+        do Output.printString("PRESS ANY KEY");
+        while (key = 0) {
+            let seed = Main.nextSeed(seed);
+            let key = Keyboard.keyPressed();
+        }
+
+        do Screen.setColor(false);
+        do Screen.drawRectangle(0, 0, 511, 255);
+
+        // Posiciones pseudoaleatorias validas dentro del laberinto.
+        let r = 0;
+        let c = 0;
+        while (~(gameMap.canMove(r, c))) {
+            let seed = Main.nextSeed(seed);
+            let r = (seed - ((seed / 14) * 14)) + 1;
+            let seed = Main.nextSeed(seed);
+            let c = (seed - ((seed / 30) * 30)) + 1;
+        }
+
+        let player = Player.new(r, c);
+
+        let minSpawnDistance = 12;
+        let maxSpawnDistance = 22;
+        let er = 1;
+        let ec = 1;
+        while ((~(gameMap.canMove(er, ec))) | ((er = r) & (ec = c)) | ((EnemyAI.manhattanDistance(er, ec, r, c)) < minSpawnDistance) | ((EnemyAI.manhattanDistance(er, ec, r, c)) > maxSpawnDistance)) {
+            let seed = Main.nextSeed(seed);
+            let er = (seed - ((seed / 14) * 14)) + 1;
+            let seed = Main.nextSeed(seed);
+            let ec = (seed - ((seed / 30) * 30)) + 1;
+        }
+        let enemy = Enemy.new(er, ec, gameMap.getCellSize());
+
+        let minSpawnDistance = 10;
+        let minEnemyGoalDistance = 6;
+        let maxSpawnDistance = 16;
+        let goalRow = 0;
+        let goalCol = 0;
+        while ((~(gameMap.canMove(goalRow, goalCol))) | ((goalRow = r) & (goalCol = c)) | ((goalRow = er) & (goalCol = ec)) | ((EnemyAI.manhattanDistance(goalRow, goalCol, r, c)) < minSpawnDistance) | ((EnemyAI.manhattanDistance(goalRow, goalCol, er, ec)) < minEnemyGoalDistance) | ((EnemyAI.manhattanDistance(goalRow, goalCol, er, ec)) > maxSpawnDistance)) {
+            let seed = Main.nextSeed(seed);
+            let goalRow = (seed - ((seed / 14) * 14)) + 1;
+            let seed = Main.nextSeed(seed);
+            let goalCol = (seed - ((seed / 30) * 30)) + 1;
+        }
+
         do gameMap.draw();
-
-        // Dibuja al jugador y al enemigo en posición inicial
+        do Main.drawGoal(goalRow, goalCol);
         do player.draw();
         do enemy.draw();
 
         while (true) {
-            let key = Keyboard.keyPressed();
+            let key   = Keyboard.keyPressed();
             let moved = player.move(key, gameMap);
-
             if (moved) {
-                do player.erase(); // Borra de posición anterior
-                do player.draw();  // Dibuja en nueva posición
+                do player.erase();
+                do player.draw();
             }
 
-            let enemyMoved = enemy.update(player.getRow(), player.getCol(), gameMap);
+            if ((player.getRow() = goalRow) & (player.getCol() = goalCol)) {
+                do Main.showEndScreen("YOU WIN");
+            }
+
+            let enemyState = EnemyAI.decideState(enemy.getRow(), enemy.getCol(), player.getRow(), player.getCol());
+            do enemy.setState(enemyState);
+            let enemyMoved = false;
+            if (enemyState = 2) {
+                let enemyMoved = EnemyMovement.moveChase(enemy, player.getRow(), player.getCol(), gameMap);
+            }
+            if (enemyState = 1) {
+                let enemyMoved = EnemyMovement.movePatrol(enemy, gameMap);
+            }
             if (enemyMoved) {
                 do enemy.erase();
                 do enemy.draw();
+                do Main.drawGoal(goalRow, goalCol);
             }
 
-            do Sys.wait(100);
+            if (EnemyMovement.reachedPlayer(enemy.getRow(), enemy.getCol(), player.getRow(), player.getCol())) {
+                do Main.showEndScreen("GAME OVER");
+            }
+
+            do Sys.wait(150);
         }
 
-        do player.dispose();
         do enemy.dispose();
+        do player.dispose();
         do gameMap.dispose();
         return;
     }

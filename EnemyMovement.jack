@@ -1,0 +1,99 @@
+class EnemyMovement {
+    function int stepToward(int from, int to) {
+        if (to < from) {
+            return -1;
+        }
+        if (to > from) {
+            return 1;
+        }
+        return 0;
+    }
+
+    function boolean reachedPlayer(int enemyRow, int enemyCol, int playerRow, int playerCol) {
+        if ((enemyRow = playerRow) & (enemyCol = playerCol)) {
+            return true;
+        }
+        return false;
+    }
+
+    function boolean moveChase(Enemy enemy, int playerRow, int playerCol, Map gameMap) {
+        var int eRow, eCol;
+        var int rowStep, colStep;
+
+        let eRow = enemy.getRow();
+        let eCol = enemy.getCol();
+        let rowStep = EnemyMovement.stepToward(eRow, playerRow);
+        let colStep = EnemyMovement.stepToward(eCol, playerCol);
+
+        // 1) Intento principal en fila (acerca en vertical)
+        if (~(rowStep = 0)) {
+            if (enemy.moveTo(eRow + rowStep, eCol, gameMap)) {
+                return true;
+            }
+        }
+
+        // 2) Intento principal en columna (acerca en horizontal)
+        if (~(colStep = 0)) {
+            if (enemy.moveTo(eRow, eCol + colStep, gameMap)) {
+                return true;
+            }
+        }
+
+        // 3) Si se bloquea, rodea: prueba laterales respecto al eje vertical
+        if (~(rowStep = 0)) {
+            if (enemy.moveTo(eRow, eCol - 1, gameMap)) { return true; }
+            if (enemy.moveTo(eRow, eCol + 1, gameMap)) { return true; }
+        }
+
+        // 4) Si se bloquea, rodea: prueba laterales respecto al eje horizontal
+        if (~(colStep = 0)) {
+            if (enemy.moveTo(eRow - 1, eCol, gameMap)) { return true; }
+            if (enemy.moveTo(eRow + 1, eCol, gameMap)) { return true; }
+        }
+
+        // 5) Último recurso: cualquier dirección válida para no quedarse congelado
+        if (enemy.moveTo(eRow - 1, eCol, gameMap)) { return true; }
+        if (enemy.moveTo(eRow + 1, eCol, gameMap)) { return true; }
+        if (enemy.moveTo(eRow, eCol - 1, gameMap)) { return true; }
+        if (enemy.moveTo(eRow, eCol + 1, gameMap)) { return true; }
+
+        return false;
+    }
+
+    function boolean movePatrol(Enemy enemy, Map gameMap) {
+        var int eRow, eCol, dir;
+        var int tryRow, tryCol;
+
+        let eRow = enemy.getRow();
+        let eCol = enemy.getCol();
+        let dir = enemy.getPatrolDir();
+        let tryRow = eRow;
+        let tryCol = eCol;
+
+        if (dir = 0) { let tryRow = eRow - 1; }
+        if (dir = 1) { let tryCol = eCol + 1; }
+        if (dir = 2) { let tryRow = eRow + 1; }
+        if (dir = 3) { let tryCol = eCol - 1; }
+
+        if (enemy.moveTo(tryRow, tryCol, gameMap)) {
+            return true;
+        }
+
+        let dir = dir + 1;
+        if (dir > 3) { let dir = 0; }
+        do enemy.setPatrolDir(dir);
+
+        let tryRow = eRow;
+        let tryCol = eCol;
+        if (dir = 0) { let tryRow = eRow - 1; }
+        if (dir = 1) { let tryCol = eCol + 1; }
+        if (dir = 2) { let tryRow = eRow + 1; }
+        if (dir = 3) { let tryCol = eCol - 1; }
+
+        if (enemy.moveTo(tryRow, tryCol, gameMap)) {
+            return true;
+        }
+
+        return false;
+    }
+}

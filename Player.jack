@@ -1,14 +1,18 @@
 class Player {
     field int row, col;
     field int prevRow, prevCol;
-    field int cellSize;
+    field int dirRow, dirCol;
+    field int nextDirRow, nextDirCol;
 
-    constructor Player new(int startRow, int startCol, int size) {
-        let row = startRow;
-        let col = startCol;
-        let prevRow = startRow;
-        let prevCol = startCol;
-        let cellSize = size;
+    constructor Player new(int startRow, int startCol) {
+        let row        = startRow;
+        let col        = startCol;
+        let prevRow    = startRow;
+        let prevCol    = startCol;
+        let dirRow     = 0;
+        let dirCol     = 0;
+        let nextDirRow = 0;
+        let nextDirCol = 0;
         return this;
     }
 
@@ -17,48 +21,57 @@ class Player {
 
     method boolean move(int key, Map gameMap) {
         var int newRow, newCol;
-        let newRow = row;
-        let newCol = col;
 
-        if (key = 131) { let newRow = row - 1; }
-        if (key = 133) { let newRow = row + 1; }
-        if (key = 130) { let newCol = col - 1; }
-        if (key = 132) { let newCol = col + 1; }
+        // Guardamos el ultimo comando del usuario como direccion pendiente
+        // Flechas y WASD (mayusculas/minusculas)
+        if ((key = 131) | (key = 87) | (key = 119)) { let nextDirRow = -1; let nextDirCol =  0; }
+        if ((key = 133) | (key = 83) | (key = 115)) { let nextDirRow =  1; let nextDirCol =  0; }
+        if ((key = 130) | (key = 65) | (key = 97))  { let nextDirRow =  0; let nextDirCol = -1; }
+        if ((key = 132) | (key = 68) | (key = 100)) { let nextDirRow =  0; let nextDirCol =  1; }
 
-        if ((newRow = row) & (newCol = col)) { return false; }
+        // Estilo Pac-Man: si la direccion pendiente ya es posible, se activa sola
+        let newRow = row + nextDirRow;
+        let newCol = col + nextDirCol;
+        if (gameMap.canMove(newRow, newCol)) {
+            let dirRow = nextDirRow;
+            let dirCol = nextDirCol;
+        }
 
+        // Si no hay direccion activa, no se mueve
+        if ((dirRow = 0) & (dirCol = 0)) { return false; }
+
+        // Avanza en la direccion actual mientras sea posible
+        let newRow = row + dirRow;
+        let newCol = col + dirCol;
         if (gameMap.canMove(newRow, newCol)) {
             let prevRow = row;
             let prevCol = col;
-            let row = newRow;
-            let col = newCol;
+            let row     = newRow;
+            let col     = newCol;
             return true;
         }
+
+        // Si choca con pared, se detiene hasta poder continuar o cambiar de direccion
+        let dirRow = 0;
+        let dirCol = 0;
         return false;
     }
 
-    
     method void erase() {
-        var int x1, y1, x2, y2;
-        let x1 = prevCol * cellSize;
-        let y1 = prevRow * cellSize;
-        let x2 = x1 + cellSize - 1;
-        let y2 = y1 + cellSize - 1;
-        do Screen.setColor(false); // Blanco = camino libre
-        do Screen.drawRectangle(x1, y1, x2, y2);
+        var int x, y;
+        let x = prevCol * 16;
+        let y = prevRow * 16;
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x, y, x + 15, y + 15);
         return;
     }
 
-    
     method void draw() {
-        var int x1, y1, x2, y2, margin;
-        let margin = 4;
-        let x1 = (col * cellSize) + margin;
-        let y1 = (row * cellSize) + margin;
-        let x2 = x1 + cellSize - (margin * 2) - 1;
-        let y2 = y1 + cellSize - (margin * 2) - 1;
-        do Screen.setColor(true); // Negro = jugador
-        do Screen.drawRectangle(x1, y1, x2, y2);
+        var int x, y;
+        let x = (col * 16) + 3;
+        let y = (row * 16) + 3;
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + 9, y + 9);
         return;
     }
 

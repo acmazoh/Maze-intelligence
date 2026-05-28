@@ -1,0 +1,25 @@
+class EnemyAI {
+    function int absDiff(int a, int b) {
+        var int d;
+        let d = a - b;
+        if (d < 0) {
+            let d = 0 - d;
+        }
+        return d;
+    }
+
+    function int manhattanDistance(int enemyRow, int enemyCol, int playerRow, int playerCol) {
+        return EnemyAI.absDiff(enemyRow, playerRow) + EnemyAI.absDiff(enemyCol, playerCol);
+    }
+
+    function boolean canSeePlayer(int enemyRow, int enemyCol, int playerRow, int playerCol) {
+        return true;
+    }
+
+    function int decideState(int enemyRow, int enemyCol, int playerRow, int playerCol) {
+        if ((enemyRow = playerRow) & (enemyCol = playerCol)) {
+            return 3;
+        }
+        return 2;
+    }
+}

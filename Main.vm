@@ -1,0 +1,535 @@
+function Main.drawGoal 2
+    push argument 1
+    push constant 16
+    call Math.multiply 2
+    push constant 6
+    add
+    pop local 0
+    push argument 0
+    push constant 16
+    call Math.multiply 2
+    push constant 6
+    add
+    pop local 1
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push local 0
+    push local 1
+    push local 0
+    push constant 3
+    add
+    push local 1
+    push constant 3
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    push constant 0
+    return
+function Main.showEndScreen 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 0
+    push constant 0
+    push constant 511
+    push constant 255
+    call Screen.drawRectangle 4
+    pop temp 0
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push constant 11
+    push constant 27
+    call Output.moveCursor 2
+    pop temp 0
+    push argument 0
+    call Output.printString 1
+    pop temp 0
+    call Sys.halt 0
+    pop temp 0
+    push constant 0
+    return
+function Main.nextSeed 0
+    push argument 0
+    push constant 31
+    call Math.multiply 2
+    push constant 17
+    add
+    pop argument 0
+    push argument 0
+    push constant 0
+    lt
+    not
+    if-goto Main_1
+    push constant 0
+    push argument 0
+    sub
+    pop argument 0
+    goto Main_0
+label Main_1
+label Main_0
+label Main_2
+    push argument 0
+    push constant 1000
+    gt
+    not
+    if-goto Main_3
+    push argument 0
+    push constant 1000
+    sub
+    pop argument 0
+    goto Main_2
+label Main_3
+    push argument 0
+    return
+function Main.main 17
+    call Map.new 0
+    pop local 0
+    push constant 73
+    pop local 9
+    push constant 0
+    pop local 2
+    push constant 11
+    push constant 22
+    call Output.moveCursor 2
+    pop temp 0
+    push constant 13
+    call String.new 1
+    push constant 80
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 89
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 75
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 89
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+label Main_4
+    push local 2
+    push constant 0
+    eq
+    not
+    if-goto Main_5
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    call Keyboard.keyPressed 0
+    pop local 2
+    goto Main_4
+label Main_5
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push constant 0
+    push constant 0
+    push constant 511
+    push constant 255
+    call Screen.drawRectangle 4
+    pop temp 0
+    push constant 0
+    pop local 7
+    push constant 0
+    pop local 8
+label Main_6
+    push local 0
+    push local 7
+    push local 8
+    call Map.canMove 3
+    not
+    not
+    if-goto Main_7
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    push local 9
+    push local 9
+    push constant 14
+    call Math.divide 2
+    push constant 14
+    call Math.multiply 2
+    sub
+    push constant 1
+    add
+    pop local 7
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    push local 9
+    push local 9
+    push constant 30
+    call Math.divide 2
+    push constant 30
+    call Math.multiply 2
+    sub
+    push constant 1
+    add
+    pop local 8
+    goto Main_6
+label Main_7
+    push local 7
+    push local 8
+    call Player.new 2
+    pop local 1
+    push constant 12
+    pop local 12
+    push constant 22
+    pop local 13
+    push constant 1
+    pop local 10
+    push constant 1
+    pop local 11
+label Main_8
+    push local 0
+    push local 10
+    push local 11
+    call Map.canMove 3
+    not
+    push local 10
+    push local 7
+    eq
+    push local 11
+    push local 8
+    eq
+    and
+    or
+    push local 10
+    push local 11
+    push local 7
+    push local 8
+    call EnemyAI.manhattanDistance 4
+    push local 12
+    lt
+    or
+    push local 10
+    push local 11
+    push local 7
+    push local 8
+    call EnemyAI.manhattanDistance 4
+    push local 13
+    gt
+    or
+    not
+    if-goto Main_9
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    push local 9
+    push local 9
+    push constant 14
+    call Math.divide 2
+    push constant 14
+    call Math.multiply 2
+    sub
+    push constant 1
+    add
+    pop local 10
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    push local 9
+    push local 9
+    push constant 30
+    call Math.divide 2
+    push constant 30
+    call Math.multiply 2
+    sub
+    push constant 1
+    add
+    pop local 11
+    goto Main_8
+label Main_9
+    push local 10
+    push local 11
+    push local 0
+    call Map.getCellSize 1
+    call Enemy.new 3
+    pop local 4
+    push constant 10
+    pop local 12
+    push constant 6
+    pop local 14
+    push constant 16
+    pop local 13
+    push constant 0
+    pop local 15
+    push constant 0
+    pop local 16
+label Main_10
+    push local 0
+    push local 15
+    push local 16
+    call Map.canMove 3
+    not
+    push local 15
+    push local 7
+    eq
+    push local 16
+    push local 8
+    eq
+    and
+    or
+    push local 15
+    push local 10
+    eq
+    push local 16
+    push local 11
+    eq
+    and
+    or
+    push local 15
+    push local 16
+    push local 7
+    push local 8
+    call EnemyAI.manhattanDistance 4
+    push local 12
+    lt
+    or
+    push local 15
+    push local 16
+    push local 10
+    push local 11
+    call EnemyAI.manhattanDistance 4
+    push local 14
+    lt
+    or
+    push local 15
+    push local 16
+    push local 10
+    push local 11
+    call EnemyAI.manhattanDistance 4
+    push local 13
+    gt
+    or
+    not
+    if-goto Main_11
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    push local 9
+    push local 9
+    push constant 14
+    call Math.divide 2
+    push constant 14
+    call Math.multiply 2
+    sub
+    push constant 1
+    add
+    pop local 15
+    push local 9
+    call Main.nextSeed 1
+    pop local 9
+    push local 9
+    push local 9
+    push constant 30
+    call Math.divide 2
+    push constant 30
+    call Math.multiply 2
+    sub
+    push constant 1
+    add
+    pop local 16
+    goto Main_10
+label Main_11
+    push local 0
+    call Map.draw 1
+    pop temp 0
+    push local 15
+    push local 16
+    call Main.drawGoal 2
+    pop temp 0
+    push local 1
+    call Player.draw 1
+    pop temp 0
+    push local 4
+    call Enemy.draw 1
+    pop temp 0
+label Main_12
+    push constant 1
+    neg
+    not
+    if-goto Main_13
+    call Keyboard.keyPressed 0
+    pop local 2
+    push local 1
+    push local 2
+    push local 0
+    call Player.move 3
+    pop local 3
+    push local 3
+    not
+    if-goto Main_15
+    push local 1
+    call Player.erase 1
+    pop temp 0
+    push local 1
+    call Player.draw 1
+    pop temp 0
+    goto Main_14
+label Main_15
+label Main_14
+    push local 1
+    call Player.getRow 1
+    push local 15
+    eq
+    push local 1
+    call Player.getCol 1
+    push local 16
+    eq
+    and
+    not
+    if-goto Main_17
+    push constant 7
+    call String.new 1
+    push constant 89
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 85
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 87
+    call String.appendChar 2
+    push constant 73
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    call Main.showEndScreen 1
+    pop temp 0
+    goto Main_16
+label Main_17
+label Main_16
+    push local 4
+    call Enemy.getRow 1
+    push local 4
+    call Enemy.getCol 1
+    push local 1
+    call Player.getRow 1
+    push local 1
+    call Player.getCol 1
+    call EnemyAI.decideState 4
+    pop local 6
+    push local 4
+    push local 6
+    call Enemy.setState 2
+    pop temp 0
+    push constant 0
+    pop local 5
+    push local 6
+    push constant 2
+    eq
+    not
+    if-goto Main_19
+    push local 4
+    push local 1
+    call Player.getRow 1
+    push local 1
+    call Player.getCol 1
+    push local 0
+    call EnemyMovement.moveChase 4
+    pop local 5
+    goto Main_18
+label Main_19
+label Main_18
+    push local 6
+    push constant 1
+    eq
+    not
+    if-goto Main_21
+    push local 4
+    push local 0
+    call EnemyMovement.movePatrol 2
+    pop local 5
+    goto Main_20
+label Main_21
+label Main_20
+    push local 5
+    not
+    if-goto Main_23
+    push local 4
+    call Enemy.erase 1
+    pop temp 0
+    push local 4
+    call Enemy.draw 1
+    pop temp 0
+    push local 15
+    push local 16
+    call Main.drawGoal 2
+    pop temp 0
+    goto Main_22
+label Main_23
+label Main_22
+    push local 4
+    call Enemy.getRow 1
+    push local 4
+    call Enemy.getCol 1
+    push local 1
+    call Player.getRow 1
+    push local 1
+    call Player.getCol 1
+    call EnemyMovement.reachedPlayer 4
+    not
+    if-goto Main_25
+    push constant 9
+    call String.new 1
+    push constant 71
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 77
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 86
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    call Main.showEndScreen 1
+    pop temp 0
+    goto Main_24
+label Main_25
+label Main_24
+    push constant 150
+    call Sys.wait 1
+    pop temp 0
+    goto Main_12
+label Main_13
+    push local 4
+    call Enemy.dispose 1
+    pop temp 0
+    push local 1
+    call Player.dispose 1
+    pop temp 0
+    push local 0
+    call Map.dispose 1
+    pop temp 0
+    push constant 0
+    return
